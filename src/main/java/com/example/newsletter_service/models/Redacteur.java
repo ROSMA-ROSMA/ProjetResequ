@@ -1,5 +1,6 @@
 package com.example.newsletter_service.models;
 
+import com.example.newsletter_service.enums.RedacteurStatus;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -17,6 +18,7 @@ import java.util.UUID;
 @AllArgsConstructor
 @Table("redacteur")
 public class Redacteur {
+    
     @Id
     private UUID id;
     
@@ -25,14 +27,24 @@ public class Redacteur {
     
     @Column("prenom")
     private String prenom;
-
+    
     @Column("email")
     private String email;
-
     
     @Column("password")
     private String password;
     
+    @Column("status")
+    @Builder.Default
+    private RedacteurStatus status = RedacteurStatus.PENDING;
+    
     @Column("created_at")
     private LocalDateTime createdAt;
+    
+    @Column("processed_at")
+    private LocalDateTime processedAt;
+    
+   
+    @Column("rejection_reason")
+    private String rejectionReason;
 }

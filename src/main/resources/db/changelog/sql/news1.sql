@@ -27,9 +27,10 @@ CREATE TABLE redacteur (
     password VARCHAR(255) NOT NULL, 
     nom VARCHAR(100) NOT NULL,
     prenom VARCHAR(100) NOT NULL,
-    
-    created_at TIMESTAMP NOT NULL DEFAULT NOW()
-    
+    status VARCHAR(20) NOT NULL DEFAULT 'PENDING',
+    created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+    processed_at TIMESTAMP,
+    rejection_reason TEXT
         
 );
 
